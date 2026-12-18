@@ -1,32 +1,96 @@
 import { useEffect, useState } from "react";
-import api from "./services/api";
+import {
+  BrowserRouter,
+  Link,
+  Navigate,
+  Route,
+  Routes,
+} from "react-router-dom";
+import { LogOut, Shield } from "lucide-react";
+import api, { TOKEN_STORAGE_KEY } from "./services/api";
+import { fetchCurrentUser, logoutUser } from "./services/authService";
+import type { User } from "./types/auth";
+import { LoginPage } from "./pages/LoginPage";
+import { TargetsPage } from "./pages/TargetsPage";
+import { TargetDetailPage } from "./pages/TargetDetailPage";
+import { AuthorizationPage } from "./pages/AuthorizationPage";
 
 function App() {
-  const [status, setStatus] = useState("Checking...");
-  const [database, setDatabase] = useState("Checking...");
+  const [user, setUser] = useState<User | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [apiHealth, setApiHealth] = useState("checking...");
 
   useEffect(() => {
     api
       .get("/health")
-      .then((response) => {
-        setStatus(response.data.api);
-        setDatabase(response.data.database);
-      })
-      .catch(() => {
-        setStatus("Unavailable");
-        setDatabase("Unavailable");
-      });
+      .then((res) => setApiHealth(`${res.data.api} / db: ${res.data.database}`))
+      .catch(() => setApiHealth("unavailable"));
+
+    const token = localStorage.getItem(TOKEN_STORAGE_KEY);
+    if (!token) {
+      setAuthChecked(true);
+      return;
+    }
+    fetchCurrentUser()
+      .then((u) => setUser(u))
+      .catch(() => logoutUser())
+      .finally(() => setAuthChecked(true));
   }, []);
 
+  function handleLogout() {
+    logoutUser();
+    setUser(null);
+  }
+
   return (
-    <main style={{ padding: 40, fontFamily: "Arial" }}>
-      <h1>CyberSentinel</h1>
-      <p>AI-Powered Website Security Assessment Platform</p>
-      <hr />
-      <h2>System Health</h2>
-      <p>Backend: {status}</p>
-      <p>Database: {database}</p>
-    </main>
+    <BrowserRouter>
+      <div className="app-shell">
+        <header className="topbar">
+          <Link to="/targets" className="topbar-brand" style={{ textDecoration: "none" }}>
+            <Shield size={20} color="#38bdf8" />
+            <span>CyberSentinel</span>
+          </Link>
+          <div className="topbar-nav">
+            <span style={{ color: "var(--muted)", fontSize: "0.82rem" }}>
+              API: {apiHealth}
+            </span>
+            {user && (
+              <>
+                <Link to="/targets">Targets</Link>
+                <span style={{ color: "var(--muted)" }}>
+                  {user.email} ({user.role})
+                </span>
+                <button className="btn" onClick={handleLogout}>
+                  <LogOut size={14} /> Sign Out
+                </button>
+              </>
+            )}
+          </div>
+        </header>
+
+        <main className="main-content">
+          {!authChecked ? (
+            <p>Loading session...</p>
+          ) : !user ? (
+            <LoginPage onAuthenticated={setUser} />
+          ) : (
+            <Routes>
+              <Route path="/targets" element={<TargetsPage />} />
+              <Route path="/targets/:targetId" element={<TargetDetailPage />} />
+              <Route
+                path="/targets/:targetId/authorizations/new"
+                element={<AuthorizationPage currentUser={user} />}
+              />
+              <Route
+                path="/authorizations/:authorizationId"
+                element={<AuthorizationPage currentUser={user} />}
+              />
+              <Route path="*" element={<Navigate to="/targets" replace />} />
+            </Routes>
+          )}
+        </main>
+      </div>
+    </BrowserRouter>
   );
 }
 
