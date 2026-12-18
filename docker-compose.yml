@@ -24,5 +24,37 @@ services:
     ports:
       - "127.0.0.1:6379:6379"
 
+  juice-shop:
+    image: bkimminich/juice-shop:v17.1.1
+    container_name: cybersentinel-juice-shop
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - cybersentinel-lab
+
+  zap-worker:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    container_name: cybersentinel-zap-worker
+    restart: unless-stopped
+    command: >
+      zap.sh -daemon -host 0.0.0.0 -port 8080
+      -config api.addrs.addr.name=.*
+      -config api.addrs.addr.regex=true
+      -config api.key=${ZAP_API_KEY}
+    ports:
+      - "127.0.0.1:8090:8080"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 2g
+    networks:
+      - cybersentinel-lab
+
+networks:
+  cybersentinel-lab:
+    driver: bridge
+
 volumes:
   postgres_data:

@@ -14,6 +14,9 @@ import { LoginPage } from "./pages/LoginPage";
 import { TargetsPage } from "./pages/TargetsPage";
 import { TargetDetailPage } from "./pages/TargetDetailPage";
 import { AuthorizationPage } from "./pages/AuthorizationPage";
+import { ScanCreate } from "./features/scans/ScanCreate";
+import { ScanJobs } from "./features/scans/ScanJobs";
+import { ScanDetails } from "./features/scans/ScanDetails";
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -57,6 +60,7 @@ function App() {
             {user && (
               <>
                 <Link to="/targets">Targets</Link>
+                <Link to="/scans">Scans</Link>
                 <span style={{ color: "var(--muted)" }}>
                   {user.email} ({user.role})
                 </span>
@@ -85,6 +89,9 @@ function App() {
                 path="/authorizations/:authorizationId"
                 element={<AuthorizationPage currentUser={user} />}
               />
+              <Route path="/scans" element={<ScanJobs />} />
+              <Route path="/scans/new" element={<ScanCreate />} />
+              <Route path="/scans/:scanId" element={<ScanDetails />} />
               <Route path="*" element={<Navigate to="/targets" replace />} />
             </Routes>
           )}

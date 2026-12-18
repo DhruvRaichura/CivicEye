@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     EVIDENCE_STORAGE_DIR: Path = DEFAULT_EVIDENCE_DIR
+    ZAP_API_URL: str = "http://127.0.0.1:8090"
+    ZAP_API_KEY: str = "change-me-zap-api-key"
+    SCAN_DEFAULT_TIMEOUT_SECONDS: int = 300
+    SCAN_MAX_CONCURRENT_JOBS: int = 2
 
     model_config = SettingsConfigDict(
         env_file=ROOT_ENV,

@@ -4,10 +4,17 @@ from app.models.enums import (
     AuditAction,
     AuditOutcome,
     AuthorizationStatus,
+    FindingConfidence,
+    FindingReviewStatus,
+    FindingSeverity,
+    ScanJobStatus,
+    ScanProfile,
     TargetStatus,
     TestType,
     UserRole,
 )
+from app.models.finding import Finding
+from app.models.scan_job import EvidenceObject, ScanEvent, ScanJob
 from app.models.target import Target
 from app.models.user import User
 
@@ -18,6 +25,15 @@ __all__ = [
     "Authorization",
     "AuthorizationScope",
     "AuthorizationStatus",
+    "EvidenceObject",
+    "Finding",
+    "FindingConfidence",
+    "FindingReviewStatus",
+    "FindingSeverity",
+    "ScanEvent",
+    "ScanJob",
+    "ScanJobStatus",
+    "ScanProfile",
     "Target",
     "TargetStatus",
     "TestType",

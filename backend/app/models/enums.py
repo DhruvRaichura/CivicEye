@@ -54,3 +54,63 @@ class AuditAction(str, enum.Enum):
     authorization_updated = "authorization_updated"
     authorization_revoked = "authorization_revoked"
     access_denied = "access_denied"
+    scan_requested = "scan_requested"
+    scan_rejected = "scan_rejected"
+    scan_queued = "scan_queued"
+    scan_started = "scan_started"
+    scan_completed = "scan_completed"
+    scan_failed = "scan_failed"
+    scan_cancelled = "scan_cancelled"
+    evidence_accessed = "evidence_accessed"
+
+
+class ScanJobStatus(str, enum.Enum):
+    """Lifecycle status of a bounded scan job."""
+
+    pending = "pending"
+    authorizing = "authorizing"
+    queued = "queued"
+    running = "running"
+    normalizing = "normalizing"
+    completed = "completed"
+    rejected = "rejected"
+    cancelled = "cancelled"
+    failed = "failed"
+
+
+class ScanProfile(str, enum.Enum):
+    """Allowlisted named scanner profiles."""
+
+    zap_baseline_passive = "zap_baseline_passive"
+    zap_safe_http = "zap_safe_http"
+    zap_active_lab = "zap_active_lab"
+
+
+class FindingSeverity(str, enum.Enum):
+    """Normalized finding severity."""
+
+    info = "info"
+    low = "low"
+    medium = "medium"
+    high = "high"
+    critical = "critical"
+
+
+class FindingConfidence(str, enum.Enum):
+    """Normalized finding confidence, kept separate from severity."""
+
+    false_positive = "false_positive"
+    low = "low"
+    medium = "medium"
+    high = "high"
+    confirmed = "confirmed"
+
+
+class FindingReviewStatus(str, enum.Enum):
+    """Human review lifecycle for normalized candidate findings."""
+
+    needs_review = "needs_review"
+    confirmed = "confirmed"
+    false_positive = "false_positive"
+    accepted_risk = "accepted_risk"
+    remediated = "remediated"
