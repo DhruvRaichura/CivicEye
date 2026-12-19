@@ -2,9 +2,11 @@ import uuid
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 from sqlalchemy import (
+    Boolean,
     DateTime,
     Enum,
     ForeignKey,
+    JSON,
     String,
     Text,
     UniqueConstraint,
@@ -66,6 +68,14 @@ class Finding(Base):
         default=FindingReviewStatus.needs_review,
     )
     reviewer_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    cve_ids: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    cwe_ids: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    asset_criticality: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="normal"
+    )
+    internet_exposed: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),

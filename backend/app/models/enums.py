@@ -62,6 +62,8 @@ class AuditAction(str, enum.Enum):
     scan_failed = "scan_failed"
     scan_cancelled = "scan_cancelled"
     evidence_accessed = "evidence_accessed"
+    intelligence_enriched = "intelligence_enriched"
+    intelligence_triaged = "intelligence_triaged"
 
 
 class ScanJobStatus(str, enum.Enum):

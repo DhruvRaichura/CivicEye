@@ -7,6 +7,7 @@ import {
   getScanJob,
   listScanFindings,
 } from "../../services/scanService";
+import { FindingIntelligence } from "../../components/FindingIntelligence";
 import type {
   Finding,
   FindingConfidence,
@@ -252,6 +253,7 @@ export function ScanDetails() {
             <strong>Sanitized Evidence Summary:</strong>{" "}
             <span className="mono">{selectedFinding.evidence_summary || "—"}</span>
           </p>
+          <FindingIntelligence findingId={selectedFinding.id} />
         </div>
       )}
     </div>

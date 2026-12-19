@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     ZAP_API_KEY: str = "change-me-zap-api-key"
     SCAN_DEFAULT_TIMEOUT_SECONDS: int = 300
     SCAN_MAX_CONCURRENT_JOBS: int = 2
+    NVD_API_KEY: str | None = None
+    NVD_TIMEOUT_SECONDS: float = 10.0
+    NVD_CACHE_TTL_HOURS: int = 24
 
     model_config = SettingsConfigDict(
         env_file=ROOT_ENV,

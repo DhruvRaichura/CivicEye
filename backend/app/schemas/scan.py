@@ -87,6 +87,10 @@ class FindingRead(BaseModel):
     fingerprint: str
     review_status: FindingReviewStatus
     reviewer_notes: str | None
+    cve_ids: list[str] = []
+    cwe_ids: list[str] = []
+    asset_criticality: str = "normal"
+    internet_exposed: bool = False
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)

@@ -118,6 +118,11 @@ def normalize_zap_alerts(
         severity = SEVERITY_MAP.get(risk_key, FindingSeverity.info)
         confidence = CONFIDENCE_MAP.get(conf_key, FindingConfidence.low)
 
+        cwe_ids: list[str] = []
+        raw_cwe = str(alert.get("cweid") or "").strip()
+        if raw_cwe.isdigit() and int(raw_cwe) > 0:
+            cwe_ids.append(f"CWE-{int(raw_cwe)}")
+
         finding = Finding(
             scan_job_id=scan_job_id,
             scanner="owasp_zap",
@@ -131,6 +136,7 @@ def normalize_zap_alerts(
             evidence_ref=evidence_ref,
             fingerprint=fingerprint,
             review_status=FindingReviewStatus.needs_review,
+            cwe_ids=cwe_ids,
         )
         db.add(finding)
         created.append(finding)
