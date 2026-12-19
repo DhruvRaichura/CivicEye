@@ -64,6 +64,9 @@ class AuditAction(str, enum.Enum):
     evidence_accessed = "evidence_accessed"
     intelligence_enriched = "intelligence_enriched"
     intelligence_triaged = "intelligence_triaged"
+    soc_event_ingested = "soc_event_ingested"
+    soc_ioc_added = "soc_ioc_added"
+    soc_alert_updated = "soc_alert_updated"
 
 
 class ScanJobStatus(str, enum.Enum):

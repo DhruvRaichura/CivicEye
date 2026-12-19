@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     NVD_API_KEY: str | None = None
     NVD_TIMEOUT_SECONDS: float = 10.0
     NVD_CACHE_TTL_HOURS: int = 24
+    SOC_CORRELATION_WINDOW_SECONDS: int = 300
+    SOC_CORRELATION_THRESHOLD: int = 3
 
     model_config = SettingsConfigDict(
         env_file=ROOT_ENV,

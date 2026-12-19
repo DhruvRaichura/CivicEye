@@ -21,6 +21,7 @@ from app.models.intelligence import (
     TriageRun,
 )
 from app.models.scan_job import EvidenceObject, ScanEvent, ScanJob
+from app.models.soc import LocalIoc, SecurityEvent, SocAlert
 from app.models.target import Target
 from app.models.user import User
 
@@ -39,10 +40,13 @@ __all__ = [
     "FindingOccurrence",
     "FindingReviewStatus",
     "FindingSeverity",
+    "LocalIoc",
     "ScanEvent",
     "ScanJob",
     "ScanJobStatus",
     "ScanProfile",
+    "SecurityEvent",
+    "SocAlert",
     "Target",
     "TargetStatus",
     "TestType",

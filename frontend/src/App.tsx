@@ -17,6 +17,7 @@ import { AuthorizationPage } from "./pages/AuthorizationPage";
 import { ScanCreate } from "./features/scans/ScanCreate";
 import { ScanJobs } from "./features/scans/ScanJobs";
 import { ScanDetails } from "./features/scans/ScanDetails";
+import { SocDashboardPage } from "./pages/SocDashboardPage";
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -61,6 +62,7 @@ function App() {
               <>
                 <Link to="/targets">Targets</Link>
                 <Link to="/scans">Scans</Link>
+                <Link to="/soc">SOC</Link>
                 <span style={{ color: "var(--muted)" }}>
                   {user.email} ({user.role})
                 </span>
@@ -92,6 +94,7 @@ function App() {
               <Route path="/scans" element={<ScanJobs />} />
               <Route path="/scans/new" element={<ScanCreate />} />
               <Route path="/scans/:scanId" element={<ScanDetails />} />
+              <Route path="/soc" element={<SocDashboardPage />} />
               <Route path="*" element={<Navigate to="/targets" replace />} />
             </Routes>
           )}
